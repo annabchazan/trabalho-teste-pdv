@@ -156,6 +156,9 @@ public class NotaFiscalItemService {
 		if (produto.map(Produto::getUnidade).get().isEmpty())
 			throw new RuntimeException("Produto sem unidade, favor verifique");
 
+		if (!produto.map(Produto::getModBcIcms).isPresent())
+			throw new RuntimeException("Produto sem Modalidade BC ICMS, favor verifique");
+
 		// verifica se a tributação do produto possue regra para o estilo de nota
 		// selecionado
 		if (tipo.equals(NotaFiscalTipo.SAIDA)) {

@@ -264,8 +264,6 @@ public class NotaFiscalItemServiceTest {
 	// Modalidade BC ICMS cadastrada, diferente das demais validações de
 	// verificaRegraDeTributacao(); o resultado é NoSuchElementException
 	// ("No value present") em vez da mensagem de validação abaixo.
-	// @Ignore até o defeito ser corrigido — remover a anotação reproduz a falha.
-	@Ignore("Issue #2: NoSuchElementException em vez de validação amigável quando produto não tem Modalidade BC ICMS")
 	@Test
 	public void insere_deveLancarExcecao_quandoProdutoSemModalidadeBcIcms() {
 		produto.setModBcIcms(null);
